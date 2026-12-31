@@ -1,4 +1,4 @@
-import * as E from './engine.js?v=6';
+import * as E from './engine.js?v=7';
 import { seedPets, RESCUERS, NEWCOMERS, newcomer, pickCoat, avatar } from './pets.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -118,7 +118,7 @@ function petCard(p) {
   const b = E.careBill(M, p, S.costs), left = E.daysLeft(M, b.p, p.waited), need = left * b.rate + b.items.filter(i => !p.paid.includes(i.key)).reduce((a, i) => a + i.rm, 0);
   const age = p.age < 12 ? p.age + ' months' : Math.floor(p.age / 12) + (p.age < 24 ? ' year' : ' years');
   return `<article class="card pet">${face(p)}<div><h3>${esc(p.name)}</h3><p>${p.species === 'cat' ? 'Cat' : 'Dog'}, ${age}</p><p>${esc(p.rescuer)}</p></div>
-    <div class="facts">Waiting <b>${days(p.waited)}</b>. Still needs about <b>${rm(need)}</b>.${p.checkin ? '' : '<br><span class="tag w">Paused: no weekly check-in</span>'}
+    <div class="facts">${p.waited < 1 ? '<b>Joined today</b>' : `Waiting <b>${days(p.waited)}</b>`}. Still needs about <b>${rm(need)}</b>.${p.checkin ? '' : '<br><span class="tag w">Paused: no weekly check-in</span>'}
     <div class="row" style="margin-top:8px"><button class="link small" data-home="${p.id}">Went home</button><button class="link small" data-chk="${p.id}">${p.checkin ? 'Miss a check-in' : 'Check in again'}</button></div></div></article>`;
 }
 function mineBox() {
