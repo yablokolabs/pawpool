@@ -1,4 +1,4 @@
-import * as E from './engine.js?v=4';
+import * as E from './engine.js?v=5';
 import { seedPets, RESCUERS, NEWCOMERS, newcomer, pickCoat, avatar } from './pets.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -139,7 +139,7 @@ const sel = (n, label, o, v) => `<label class="l"><span>${label}</span><select n
 const yn = [[1, 'Yes'], [2, 'No'], [3, 'Not sure']];
 let photo = null;
 function addPage() {
-  photo = null;
+  photo = null; const load = r => waiting().filter(p => p.rescuer === r).length;
   return `<h1>What will this pet's wait cost?</h1><p class="lead">Fill in the listing. The forecast updates as you type and runs on this device, so nothing is sent anywhere.</p>
   <div class="two"><form class="f" id="add" novalidate>
     <label class="l"><span>Name</span><input name="name" maxlength="30" value="Teddy" autocomplete="off"></label>${sel('species', 'Animal', [['dog', 'Dog'], ['cat', 'Cat']], 'dog')}
@@ -148,7 +148,7 @@ function addPage() {
     ${sel('vacc', 'Vaccinated?', yn, 2)}${sel('deworm', 'Dewormed?', yn, 1)}${sel('neuter', 'Neutered?', yn, 2)}${sel('health', 'Health', [[1, 'Healthy'], [2, 'Minor injury'], [3, 'Serious injury']], 1)}
     ${sel('fur', 'Fur', [[1, 'Short'], [2, 'Medium'], [3, 'Long']], 1)}<label class="l"><span>Photos in the listing</span><input name="photos" type="number" min="0" max="30" value="3" inputmode="numeric"></label>
     <label class="l"><span>Pets in this listing</span><input name="qty" type="number" min="1" max="20" value="1" inputmode="numeric"></label><label class="l"><span>Adoption fee, RM</span><input name="fee" type="number" min="0" max="3000" value="0" inputmode="numeric"></label>
-    ${sel('kl', 'Where', [[1, 'Kuala Lumpur or Selangor'], [0, 'Another state']], 1)}${sel('rescuer', 'Rescuer', RESCUERS.map(r => [r, r]), RESCUERS[0])}
+    ${sel('kl', 'Where', [[1, 'Kuala Lumpur or Selangor'], [0, 'Another state']], 1)}${sel('rescuer', 'Rescuer', RESCUERS.map(r => [r, r]), RESCUERS.reduce((a, b) => load(b) < load(a) ? b : a))}
     <label class="l full"><span>Description</span><textarea name="description" rows="3">Gentle boy found near the market. Good with children and walks well on a lead.</textarea></label>
     <div class="full"><label class="l"><span>Photo (optional, stays on this device)</span><input type="file" name="file" accept="image/*"></label><div id="ph" class="small" style="margin:10px 0 0" aria-live="polite"></div></div>
     <p class="full"><button id="join">Join the pool</button></p></form><div id="fc" aria-live="polite"></div></div>`;
