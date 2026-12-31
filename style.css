@@ -5,8 +5,9 @@
 :root{color-scheme:dark;--ink:#f8fafc;--mute:#a3b1c6;--line:#334155;--field:#64748b;--bg:#0f172a;--card:#162036;--soft:#1a2338;--brand:#a5b4fc;--brand-d:#c7d2fe;--fill:linear-gradient(100deg,#4f46e5,#0e7490);--fill-d:linear-gradient(100deg,#4338ca,#155e75);--grad:linear-gradient(90deg,#f472b6,#c084fc);--pick:#f472b6;--focus:#fbbf24;--warn:#fcd34d;--warn-bg:#3b2f12;--bar:#0891b2;--r:14px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);background:var(--bg) linear-gradient(160deg,#0f172a,#1e293b) fixed;font:17px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
-.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,#0f172a,#1e293b)}
+.wrap{max-width:1060px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
 .skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:var(--card);padding:8px;z-index:9}
 header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#0f172af2;z-index:5}
 .bar{display:flex;align-items:center;gap:24px;min-height:60px;flex-wrap:wrap}
@@ -33,7 +34,7 @@ button:disabled{opacity:.5;cursor:default}
 .meter{height:16px;background:#334155;border-radius:99px;overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:linear-gradient(90deg,#ec4899,#a855f7);border-radius:99px;transition:width .5s}
 .big{font-size:32px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .pick{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.pick label{cursor:pointer}.pick input{position:absolute;opacity:0}
+.pick label{cursor:pointer;position:relative}.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .pick span{display:block;padding:10px 16px;border-radius:12px;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--field);font-weight:600}
 .pick input:checked+span{box-shadow:inset 0 0 0 2.5px var(--pick);color:var(--pick)}.pick input:focus-visible+span{outline:3px solid var(--focus)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
