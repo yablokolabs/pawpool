@@ -1,4 +1,4 @@
-import * as E from './engine.js?v=7';
+import * as E from './engine.js?v=8';
 import { seedPets, RESCUERS, NEWCOMERS, newcomer, pickCoat, avatar } from './pets.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];

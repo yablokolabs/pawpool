@@ -2,13 +2,13 @@
 //   <script type="module" src="widget.js"></script>
 //   <pawpool-card name="Milo" species="dog" age="36" size="2" vacc="1" deworm="1" neuter="1" photos="4" waited="41"></pawpool-card>
 // It sends nothing anywhere: the forecast is worked out in the visitor's browser.
-import { forecast, toRow, daysLeft, dailyCost, oneOffCare } from './engine.js?v=7';
+import { forecast, toRow, daysLeft, dailyCost, oneOffCare } from './engine.js?v=8';
 
 const here = new URL('.', import.meta.url), home = new URL('index.html#pool', here).href;
 let model; const load = () => (model ??= fetch(new URL('data/model.json', here)).then(r => { if (!r.ok) throw new Error('model ' + r.status); return r.json(); }));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const FIELDS = ['name', 'species', 'age', 'gender', 'size', 'fur', 'vacc', 'deworm', 'neuter', 'health', 'qty', 'fee', 'photos', 'description', 'breed', 'kl'];
-const CSS = `:host{display:block;font:15px/1.5 system-ui,sans-serif;color:#0f172a}.c{border:1px solid #cbd5e1;border-radius:14px;padding:16px 18px;background:#fff;max-width:420px}
+const CSS = `:host{display:block;font:15px/1.5 system-ui,sans-serif;color:#0f172a}.c{border:1px solid #cbd5e1;border-radius:14px;padding:16px 18px;background:#fff;max-width:480px;box-sizing:border-box}
 b{font-weight:650}p{margin:0 0 12px}.n{font-size:22px;font-weight:700;display:block;color:#4f46e5}a{display:block;text-align:center;background:#4f46e5;color:#fff;text-decoration:none;font-weight:650;border-radius:10px;padding:11px}
 a:focus-visible{outline:3px solid #b45309;outline-offset:2px}small{display:block;margin-top:10px;color:#475569}`;
 

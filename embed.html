@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The listing add-on | PawPool</title>
-<meta name="description" content="One line of code puts the shared care fund on a pet listing.">
+<meta name="description" content="Two lines of code put the shared care fund on a pet listing.">
 <meta name="theme-color" content="#0f172a">
-<link rel="stylesheet" href="style.css?v=7">
-<style>.mock{color-scheme:light;--ink:#0f172a;--mute:#475569;--line:#cbd5e1;--field:#94a3b8;--bg:#fff;--soft:#e2e8f0;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}pre{background:#020617;color:#e2e8f0;box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-size:14px}.pic{aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--soft)}@media(max-width:760px){.mock{grid-template-columns:1fr}}</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='20' r='8' fill='%23f472b6'/><circle cx='6' cy='13' r='3.6' fill='%23f472b6'/><circle cx='13' cy='7' r='3.6' fill='%23f472b6'/><circle cx='20' cy='7' r='3.6' fill='%23f472b6'/><circle cx='26' cy='13' r='3.6' fill='%23f472b6'/></svg>">
+<link rel="stylesheet" href="style.css?v=8">
+<style>.mock{color-scheme:light;--ink:#0f172a;--mute:#475569;--line:#cbd5e1;--field:#94a3b8;--bg:#fff;--soft:#e2e8f0;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}.mock h2{margin:18px 0 6px;font-size:26px}.mock form{border-top:1px solid var(--line);padding-top:16px}pre{background:#020617;color:#e2e8f0;box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-size:14px}.pic{max-width:270px;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--soft)}@media(max-width:760px){.mock{grid-template-columns:1fr}}</style>
 </head>
 <body>
-<header><div class="wrap bar"><a class="brand" href="index.html#pool">PawPool</a></div><p class="demo wrap">Demo: a made-up listing on a made-up site.</p></header>
+<header><div class="wrap bar"><a class="brand" href="index.html#pool"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="20" r="8"/><circle cx="6" cy="13" r="3.6"/><circle cx="13" cy="7" r="3.6"/><circle cx="20" cy="7" r="3.6"/><circle cx="26" cy="13" r="3.6"/></svg>PawPool</a></div><p class="demo wrap">Demo: a made-up listing on a made-up site.</p></header>
 <main class="wrap">
-  <h1>One line of code on a pet listing</h1>
+  <h1>Two lines of code on a pet listing</h1>
   <p class="lead">A site that lists pets can show what a pet's wait costs and invite visitors to share it. The card reads the listing's own details, and nothing about the visitor leaves the page.</p>
   <div class="mock">
-    <div><div class="pic" id="pic"></div><h2 style="margin:16px 0 6px">Milo, dog, 3 years</h2><p class="mute">Medium size. Vaccinated, dewormed and neutered. Listed 41 days ago.</p></div>
+    <div><div class="pic" id="pic"></div><h2 id="ti"></h2><p class="mute" id="de"></p></div>
     <div><pawpool-card name="Milo" species="dog" age="36" gender="1" size="2" vacc="1" deworm="1" neuter="1" photos="4" waited="41"></pawpool-card>
       <form class="f" id="try" style="margin-top:18px"><label class="l"><span>Species</span><select name="species"><option value="dog">Dog</option><option value="cat">Cat</option></select></label><label class="l"><span>Age in months</span><input name="age" type="number" min="0" max="180" value="36"></label><label class="l"><span>Days waited</span><input name="waited" type="number" min="0" max="100" value="41"></label><label class="l"><span>Vaccinated</span><select name="vacc"><option value="1">Yes</option><option value="2">No</option></select></label></form></div>
   </div>
@@ -24,12 +25,15 @@
   <p>If the add-on cannot load, it shows nothing and the listing works as before. The site needs no new server and no database change.</p>
 </main>
 <footer class="wrap"><p>PawPool is an independent hackathon entry and not a PetFinder.my service.</p></footer>
-<script type="module" src="widget.js"></script>
+<script type="module" src="widget.js?v=8"></script>
 <script type="module">
 import { avatar } from './pets.js';
 const card = document.querySelector('pawpool-card'), show = () => { document.querySelector('#code').textContent = '<script type="module" src="widget.js"><\/script>\n<pawpool-card ' + [...card.attributes].map(a => `${a.name}="${a.value}"`).join(' ') + '></pawpool-card>'; };
-document.querySelector('#pic').innerHTML = avatar({ species: 'dog', age: 36, coat: '#c98f4e', patch: true }); show();
-document.querySelector('#try').oninput = e => { card.setAttribute(e.target.name, e.target.value); if (e.target.name === 'species') document.querySelector('#pic').innerHTML = avatar({ species: e.target.value, age: 36, coat: '#c98f4e', patch: true }); show(); };
+const $ = q => document.querySelector(q), g = k => card.getAttribute(k);
+const listing = () => { const m = +g('age'), w = +g('waited'), age = m < 12 ? `${m} ${m === 1 ? 'month' : 'months'}` : `${Math.floor(m / 12)} ${m < 24 ? 'year' : 'years'}`;
+  $('#pic').innerHTML = avatar({ species: g('species'), age: m, coat: '#c98f4e', patch: true }); $('#ti').textContent = `Milo, ${g('species')}, ${age}`;
+  $('#de').textContent = `Medium size. ${g('vacc') === '1' ? 'Vaccinated, dewormed and neutered' : 'Dewormed and neutered, not vaccinated yet'}. ${w < 1 ? 'Listed today' : `Listed ${w} ${w === 1 ? 'day' : 'days'} ago`}.`; show(); };
+$('#try').oninput = e => { card.setAttribute(e.target.name, e.target.value); listing(); }; listing();
 </script>
 </body>
 </html>
