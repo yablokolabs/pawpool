@@ -33,7 +33,7 @@ Then open http://localhost:8000.
 |---|---|
 | `engine.js` | Every calculation: forecast, care bill, pool target, ledger, photo check |
 | `app.js`, `index.html`, `style.css` | The site |
-| `widget.js`, `embed.html` | A card any listing page can add with one line of code |
+| `widget.js`, `embed.html` | A card any listing page can add with two lines of code |
 | `pets.js` | The made-up pets, with original drawings |
 | `data/model.json` | The trained model, about 13 KB |
 | `data/metrics.json` | Test results shown on the "How it works" page |
