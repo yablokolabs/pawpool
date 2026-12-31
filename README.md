@@ -4,6 +4,8 @@ Rescued pets eat and need a vet while they wait for a home. PawPool forecasts wh
 
 Live demo: https://yablokolabs.github.io/pawpool/
 
+Video (2 min 35 s): https://www.youtube.com/watch?v=D63epb46erE
+
 An entry for the PetFinder.my "AI Fur Good" hackathon on Kaggle.
 
 **This is a demo.** The pets and rescuers are made up and no real money moves.
