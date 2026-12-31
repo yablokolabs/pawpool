@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Every page at phone width</title>
+<style>body{margin:10px;background:#777;display:flex;gap:10px;align-items:start}iframe{border:0;width:360px;height:3000px;flex:none;background:#fff}</style>
+<script>
+// Opens every page of the demo side by side at the width of a small phone, and marks any page that scrolls sideways.
+const only = new URLSearchParams(location.search).get('p');
+for (const p of only ? only.split(',') : ['pool', 'add', 'home', 'sponsor', 'ledger', 'how', 'embed']) {
+  const f = document.createElement('iframe'); f.title = p; f.src = p === 'embed' ? '../embed.html' : '../index.html?p=' + p + '#' + p; document.body ? document.body.append(f) : addEventListener('DOMContentLoaded', () => document.body.append(f));
+  f.onload = () => setTimeout(() => { const d = f.contentDocument.documentElement; console.log(p, d.scrollWidth); if (d.scrollWidth > 360) f.style.outline = '6px solid red'; f.style.height = d.scrollHeight + 'px'; }, 2500);
+}
+</script><body></body></html>

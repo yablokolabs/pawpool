@@ -1,4 +1,4 @@
-import * as E from './engine.js?v=8';
+import * as E from './engine.js?v=9';
 import { seedPets, RESCUERS, NEWCOMERS, newcomer, pickCoat, avatar } from './pets.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -236,7 +236,7 @@ function ledgerPage() {
   const L = S.L, rows = [...L.gifts.map(g => ({ d: g.day, t: `${esc(g.name)} ${g.kind === 'reserve' ? 'set aside' : g.kind === 'match' ? 'matched a gift' : g.kind === 'monthly' ? 'gave, monthly' : g.kind === 'forward' ? 'paid a wait forward' : 'gave'}`, v: g.amt })), ...L.payouts.map(p => ({ d: p.day, t: `${esc(p.what)} for ${esc(p.petName)}`, v: -p.amt }))].reverse().sort((a, b) => b.d - a.d);
   const rv = S.review.map(r => ({ ...r, p: petById(r.id) })).filter(r => r.p && r.p.status === 'review');
   return `<h1>Every ringgit in and out.</h1><p class="lead">Anyone can read this page. In the live service each line would carry the bank or clinic reference.</p>
-  <div class="two" style="grid-template-columns:repeat(3,1fr);gap:16px">${[['Received', E.raised(L)], ['Spent on care', E.paidOut(L)], ['In the pool', E.balance(L)]].map(([a, b]) => `<div class="panel"><div class="mute">${a}</div><div class="big">${rs(b)}</div></div>`).join('')}</div>
+  <div class="three">${[['Received', E.raised(L)], ['Spent on care', E.paidOut(L)], ['In the pool', E.balance(L)]].map(([a, b]) => `<div class="panel"><div class="mute">${a}</div><div class="big">${rs(b)}</div></div>`).join('')}</div>
   <h2>Waiting for a person to check (${rv.length})</h2>${rv.length ? `<div class="grid">${rv.map(r => `<div class="card pet">${face(r.p)}<div><h3>${esc(r.p.name)}</h3><p>${esc(r.p.rescuer)}</p></div><div class="facts">${esc(r.why)}<div class="row" style="margin-top:8px"><button class="link small" data-ok="${r.id}">Approve</button><button class="link small" data-no="${r.id}">Remove</button></div></div></div>`).join('')}</div>` : '<p class="mute">Nothing to check. Upload the same photo for two pets to see this work.</p>'}
   <h2>Entries</h2><div class="scroll"><table><thead><tr><th>When</th><th>What</th><th class="n">Amount</th></tr></thead><tbody>${rows.slice(0, 80).map(r => `<tr><td>${S.day - r.d < 1 ? 'Today' : days(S.day - r.d) + ' ago'}</td><td>${r.t}</td><td class="n">${r.v < 0 ? '−' + rs(-r.v) : '+' + rs(r.v)}</td></tr>`).join('')}</tbody></table></div>${rows.length > 80 ? `<p class="mute">Showing the newest 80 of ${rows.length}.</p>` : ''}
   <h2>What stops cheating</h2><table>
