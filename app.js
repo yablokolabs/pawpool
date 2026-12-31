@@ -1,4 +1,4 @@
-import * as E from './engine.js?v=3';
+import * as E from './engine.js?v=4';
 import { seedPets, RESCUERS, NEWCOMERS, newcomer, pickCoat, avatar } from './pets.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -150,7 +150,7 @@ function addPage() {
     <label class="l"><span>Pets in this listing</span><input name="qty" type="number" min="1" max="20" value="1" inputmode="numeric"></label><label class="l"><span>Adoption fee, RM</span><input name="fee" type="number" min="0" max="3000" value="0" inputmode="numeric"></label>
     ${sel('kl', 'Where', [[1, 'Kuala Lumpur or Selangor'], [0, 'Another state']], 1)}${sel('rescuer', 'Rescuer', RESCUERS.map(r => [r, r]), RESCUERS[0])}
     <label class="l full"><span>Description</span><textarea name="description" rows="3">Gentle boy found near the market. Good with children and walks well on a lead.</textarea></label>
-    <div class="full"><label class="l"><span>Photo (optional, stays on this device)</span><input type="file" name="file" accept="image/*"></label><p id="ph" class="small" style="margin:8px 0 0"></p></div>
+    <div class="full"><label class="l"><span>Photo (optional, stays on this device)</span><input type="file" name="file" accept="image/*"></label><div id="ph" class="small" style="margin:10px 0 0" aria-live="polite"></div></div>
     <p class="full"><button id="join">Join the pool</button></p></form><div id="fc" aria-live="polite"></div></div>`;
 }
 function readForm() { const f = $('#add'), o = {}; for (const e of f.elements) if (e.name && e.type !== 'file') o[e.name] = e.value; o.kl = +o.kl; o.qty = Math.min(20, Math.max(1, Math.round(+o.qty || 1))); o.age = Math.min(240, Math.max(0, +o.age || 0)); return o; }
@@ -184,7 +184,8 @@ function wireAdd() {
       const h = E.dhash(grey), m = E.dhash(E.mirror(grey)); let hit = null;
       for (const p of S.pets) if (p.hash) { const d = Math.min(E.hamming(p.hash, h), E.hamming(p.hash, m)); if (d <= MAXBITS() && (!hit || d < hit.d)) hit = { p, d }; }
       photo = { h, thumb, hit };
-      $('#ph').innerHTML = hit ? `<span class="tag w">Looks like ${esc(hit.p.name)}'s photo</span> You can still send it, and a person will check it before any payment.` : '<span class="tag">New photo</span> It does not match any photo in the pool.';
+      const fig = (src, t) => `<figure><img src="${src}" alt="">${t}</figure>`;
+      $('#ph').innerHTML = `<span class="pair">${fig(thumb, 'Your photo')}${hit?.p.photo ? fig(hit.p.photo, esc(hit.p.name) + ', in the pool') : ''}</span>` + (hit ? `<span class="tag w">Looks like ${esc(hit.p.name)}'s photo</span> You can still send it, and a person will check it before any payment.` : '<span class="tag">New photo</span> It does not match any photo in the pool.');
     } catch { $('#ph').textContent = 'This file could not be opened as a picture. Please try a JPG or PNG.'; }
   };
   f.onsubmit = e => {

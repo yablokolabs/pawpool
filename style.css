@@ -9,7 +9,7 @@ body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.55 "Plus Jakarta
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,#0f172a,#1e293b)}
 .wrap{max-width:1060px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
 .skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:var(--card);padding:8px;z-index:9}
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#0f172af2;z-index:5}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#0f172a;z-index:5}
 .bar{display:flex;align-items:center;gap:24px;min-height:60px;flex-wrap:wrap}
 .brand{font-weight:800;font-size:21px;color:var(--ink);text-decoration:none;display:flex;gap:8px;align-items:center}
 .brand svg{width:26px;fill:var(--pick)}
@@ -46,6 +46,9 @@ button:disabled{opacity:.5;cursor:default}
 form.f{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 label.l{display:block;font-size:14.5px;font-weight:600}label.l>span{display:block;margin-bottom:4px}
 input,select,textarea{font:inherit;width:100%;padding:10px 12px;border:1.5px solid var(--field);border-radius:10px;background:var(--bg);color:inherit}
+input[type=checkbox]{accent-color:#c084fc}input::file-selector-button{font:inherit;font-size:14.5px;font-weight:600;border:0;border-radius:8px;padding:5px 12px;margin-right:12px;background:var(--line);color:var(--ink);cursor:pointer}
+.pair{display:flex;gap:14px;margin:0 0 10px}.pair figure{margin:0;font-size:14px;color:var(--mute)}.pair img{display:block;width:120px;height:120px;object-fit:cover;border-radius:12px;margin-bottom:4px}
+@media(min-width:761px) and (min-height:640px){#fc{position:sticky;top:108px}}
 .full{grid-column:1/-1}.two{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
 .bars{display:grid;gap:8px;margin:12px 0}.bars div{display:grid;grid-template-columns:112px 1fr 46px;gap:10px;align-items:center;font-size:14.5px}
 .bars i{display:block;height:18px;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px;transition:width .3s}.bars b{text-align:right;font-variant-numeric:tabular-nums}

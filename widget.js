@@ -2,7 +2,7 @@
 //   <script type="module" src="widget.js"></script>
 //   <pawpool-card name="Milo" species="dog" age="36" size="2" vacc="1" deworm="1" neuter="1" photos="4" waited="41"></pawpool-card>
 // It sends nothing anywhere: the forecast is worked out in the visitor's browser.
-import { forecast, toRow, daysLeft, dailyCost, oneOffCare } from './engine.js?v=3';
+import { forecast, toRow, daysLeft, dailyCost, oneOffCare } from './engine.js?v=4';
 
 const here = new URL('.', import.meta.url), home = new URL('index.html#pool', here).href;
 let model; const load = () => (model ??= fetch(new URL('data/model.json', here)).then(r => { if (!r.ok) throw new Error('model ' + r.status); return r.json(); }));
