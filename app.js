@@ -1,4 +1,4 @@
-import * as E from './engine.js';
+import * as E from './engine.js?v=3';
 import { seedPets, RESCUERS, NEWCOMERS, newcomer, pickCoat, avatar } from './pets.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -7,13 +7,14 @@ const rm = (v, d = 0) => 'RM' + Number(v).toLocaleString('en-MY', { minimumFract
 const rs = s => rm(s / 100, s % 100 ? 2 : 0);
 const pc = (v, d = 0) => (v * 100).toFixed(d) + '%';
 const days = n => { n = Math.round(n); return n + (n === 1 ? ' day' : ' days'); };
-const KEY = 'pawpool-demo-1';
+const KEY = 'pawpool-demo-2';
 let M, MX, S;
 
 // ---- state ----------------------------------------------------------------
 function fresh() {
   const L = E.newLedger();
   [['Aisyah', 50], ['Wei Ling', 25], ['A friend', 100], ['Kumar', 30], ['Year 5 Cempaka', 120], ['Farah', 20], ['Jason', 60]].forEach(([name, a], i) => E.addGift(L, { id: 's' + i, name, rm: a, day: -20 + i * 2 }));
+  E.addGift(L, { id: 'r0', name: 'Safety reserve (demo grant)', rm: 2400, kind: 'reserve', day: -21 });
   return { v: 1, day: 0, pets: seedPets(), L, seq: 1, home: [], review: [], mine: [], sponsor: { name: 'Kedai Kucing (demo)', left: 30000, ratio: 1, on: true }, costs: { ...E.DEFAULT_COSTS }, recent: [] };
 }
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return s; } catch {} return fresh(); }
@@ -66,7 +67,7 @@ function week() {
   // The demo keeps breathing: a new pet or two is listed and pretend givers chip in each week.
   const names = NEWCOMERS.filter(n => !S.pets.some(p => p.name === n && p.status !== 'home')), came = [];
   for (let i = 0; i < 2 + Math.floor(r() * 3) && names[i]; i++) { const p = newcomer(names[i], S.day * 10 + i); S.pets.push(p); came.push(p.name); }
-  const gave = 200 + 10 * Math.floor(r() * 26); E.addGift(S.L, { id: 'w' + S.day, name: 'Other givers (demo)', rm: gave, day: S.day + 7 });
+  const gave = 500 + 10 * Math.floor(r() * 31); E.addGift(S.L, { id: 'w' + S.day, name: 'Other givers (demo)', rm: gave, day: S.day + 7 });
   S.day += 7; save(); draw();
   toast(`One week passed. ${rm(gave)} came in from other givers. ${came.length ? came.join(", ") + ' joined. ' : ''}${went.length ? went.join(', ') + ' went home.' : 'No pet went home.'}${short ? ' The pool ran short by ' + rs(short) + '.' : ''}`);
 }
@@ -125,7 +126,7 @@ function mineBox() {
   const used = {}; let t = 0, left = 0;
   g.forEach(x => { t += x.amt; left += x.left; x.used.forEach(u => used[u.petName] = (used[u.petName] || 0) + u.amt); });
   const n = Object.entries(used);
-  return `<section class="panel" style="margin-top:26px"><h3>Your gifts: ${rs(t)}</h3><p style="margin:0">${n.length ? 'So far you have paid for ' + n.map(([k, v]) => `${esc(k)} (${rs(v)})`).join(', ') + '.' : 'Not spent yet. Older gifts are used first. Move the demo on a week to see payments start.'} ${left ? rs(left) + ' is still in the pool.' : 'All of it has been spent on care.'}</p></section>`;
+  return `<section class="panel" style="margin-top:26px"><h3>Your gifts: ${rs(t)}</h3><p style="margin:0">${n.length ? 'So far you have paid for ' + n.map(([k, v]) => `${esc(k)} (${rs(v)})`).join(', ') + '.' : 'Not spent yet. Older gifts are used first, and the safety reserve last. Move the demo on a week to see payments start.'} ${left ? rs(left) + ' is still in the pool.' : 'All of it has been spent on care.'}</p></section>`;
 }
 function wirePool() {
   wireGive('gift'); $('#wk').onclick = week;
@@ -231,7 +232,7 @@ function wireSponsor() { $('#sp').onsubmit = e => { e.preventDefault(); const f 
 
 // ledger
 function ledgerPage() {
-  const L = S.L, rows = [...L.gifts.map(g => ({ d: g.day, t: `${esc(g.name)} ${g.kind === 'match' ? 'matched a gift' : g.kind === 'monthly' ? 'gave, monthly' : g.kind === 'forward' ? 'paid a wait forward' : 'gave'}`, v: g.amt })), ...L.payouts.map(p => ({ d: p.day, t: `${esc(p.what)} for ${esc(p.petName)}`, v: -p.amt }))].reverse().sort((a, b) => b.d - a.d);
+  const L = S.L, rows = [...L.gifts.map(g => ({ d: g.day, t: `${esc(g.name)} ${g.kind === 'reserve' ? 'set aside' : g.kind === 'match' ? 'matched a gift' : g.kind === 'monthly' ? 'gave, monthly' : g.kind === 'forward' ? 'paid a wait forward' : 'gave'}`, v: g.amt })), ...L.payouts.map(p => ({ d: p.day, t: `${esc(p.what)} for ${esc(p.petName)}`, v: -p.amt }))].reverse().sort((a, b) => b.d - a.d);
   const rv = S.review.map(r => ({ ...r, p: petById(r.id) })).filter(r => r.p && r.p.status === 'review');
   return `<h1>Every ringgit in and out.</h1><p class="lead">Anyone can read this page. In the live service each line would carry the bank or clinic reference.</p>
   <div class="two" style="grid-template-columns:repeat(3,1fr);gap:16px">${[['Received', E.raised(L)], ['Spent on care', E.paidOut(L)], ['In the pool', E.balance(L)]].map(([a, b]) => `<div class="panel"><div class="mute">${a}</div><div class="big">${rs(b)}</div></div>`).join('')}</div>

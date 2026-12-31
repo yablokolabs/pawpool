@@ -38,3 +38,6 @@ test('photo hash: same picture matches, mirrored copy is caught, others differ',
   assert.ok(E.hamming(h, E.dhash(b)) > 14); assert.ok(E.hamming(h, E.dhash(E.mirror(a))) > 10); assert.equal(E.isFlat(new Array(4608).fill(9)), true);
 });
 test('fundraising estimate adds up', () => { const r = E.economics({ users: 1000, openRate: .1, convRate: .05, gift: 20, monthlyRate: .004, monthlyGift: 15, adoptions: 4, forwardRate: .15, forwardGift: 40, matchRate: .5, matchCap: 300, fee: 1.25, hosting: .5 }); assert.equal(r.once, 100); assert.equal(r.monthly, 60); assert.equal(Math.round(r.forward), 24); assert.equal(Math.round(r.match), 92); });
+
+test('the safety reserve is spent last', () => { const L = E.newLedger(); E.addGift(L, { id: 'r', name: 'Reserve', rm: 100, kind: 'reserve' }); E.addGift(L, { id: 'a', name: 'A', rm: 10 });
+  E.payOut(L, { petId: 'p', petName: 'P', rm: 15, what: 'Daily care' }); assert.equal(L.gifts[1].left, 0); assert.equal(L.gifts[0].left, 9500); assert.equal(E.balance(L), 9500); });

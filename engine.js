@@ -134,10 +134,10 @@ export const balance = L => sum(L.gifts.map(g => g.left));
 export const raised = L => sum(L.gifts.map(g => g.amt));
 export const paidOut = L => sum(L.payouts.map(p => p.amt));
 
-/** Pay for care. Oldest gifts are used first, and each gift remembers whom it helped. Never overdraws. */
+/** Pay for care. Oldest gifts are used first and the safety reserve last. Each gift remembers whom it helped. Never overdraws. */
 export function payOut(L, { petId, petName, rm, what, day = 0 }) {
   let need = sen(rm), paid = 0;
-  for (const g of L.gifts) {
+  for (const g of [...L.gifts.filter(g => g.kind !== 'reserve'), ...L.gifts.filter(g => g.kind === 'reserve')]) {
     if (!need) break;
     const x = Math.min(need, g.left);
     if (!x) continue;
