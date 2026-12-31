@@ -36,7 +36,7 @@ export function newcomer(name, seed) {
 }
 export const pickCoat = seed => COAT[Math.floor(rng(seed)() * COAT.length)];
 
-export function avatar(p) {
+export function avatar(p, label = `Drawing of a ${p.species}`) {
   const c = p.coat || COAT[0], d = 'rgba(0,0,0,.22)', young = p.age < 6, e = young ? 5 : 4;
   const ears = p.species === 'cat'
     ? `<path d="M22 40 20 14 42 28Z M78 40 80 14 58 28Z" fill="${c}"/><path d="M26 34 25 21 37 29Z M74 34 75 21 63 29Z" fill="#f2b8ac"/>`
@@ -45,5 +45,5 @@ export function avatar(p) {
   const face = p.species === 'cat'
     ? `<path d="M46 60h8l-4 5Z" fill="#c96f64"/><path d="M50 65v4m0 0c-3 5-8 4-9 1m9-1c3 5 8 4 9 1" stroke="#33302e" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M34 62 18 59m16 8-15 3m47-8 16-3m-16 8 15 3" stroke="#33302e" stroke-width="1.3" opacity=".6"/>`
     : `<ellipse cx="50" cy="66" rx="15" ry="12" fill="#fff" opacity=".75"/><ellipse cx="50" cy="60" rx="6" ry="4.5" fill="#33302e"/><path d="M50 64v6m0 0c-3 4-7 3-8 1m8-1c3 4 7 3 8 1" stroke="#33302e" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-  return `<svg viewBox="0 0 100 100" role="img" aria-label="Drawing of a ${p.species}"><rect width="100" height="100" fill="#c7d2fe"/><ellipse cx="50" cy="104" rx="34" ry="22" fill="${c}"/>${ears}<ellipse cx="50" cy="51" rx="30" ry="27" fill="${c}"/>${patch}<circle cx="38" cy="48" r="${e}" fill="#2b2827"/><circle cx="62" cy="48" r="${e}" fill="#2b2827"/><circle cx="39.5" cy="46.5" r="1.4" fill="#fff"/><circle cx="63.5" cy="46.5" r="1.4" fill="#fff"/>${face}</svg>`;
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="${label}"><rect width="100" height="100" fill="#c7d2fe"/><ellipse cx="50" cy="104" rx="34" ry="22" fill="${c}"/>${ears}<ellipse cx="50" cy="51" rx="30" ry="27" fill="${c}"/>${patch}<circle cx="38" cy="48" r="${e}" fill="#2b2827"/><circle cx="62" cy="48" r="${e}" fill="#2b2827"/><circle cx="39.5" cy="46.5" r="1.4" fill="#fff"/><circle cx="63.5" cy="46.5" r="1.4" fill="#fff"/>${face}</svg>`;
 }

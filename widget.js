@@ -1,8 +1,10 @@
 // PawPool listing add-on. One script tag and one element put the shared care fund on any pet listing:
 //   <script type="module" src="widget.js"></script>
 //   <pawpool-card name="Milo" species="dog" age="36" size="2" vacc="1" deworm="1" neuter="1" photos="4" waited="41"></pawpool-card>
+// Add lang="ms" to show the card in Malay.
 // It sends nothing anywhere: the forecast is worked out in the visitor's browser.
-import { forecast, toRow, daysLeft, dailyCost, oneOffCare } from './engine.js?v=9';
+import { forecast, toRow, daysLeft, dailyCost, oneOffCare } from './engine.js?v=10';
+import { translator } from './i18n.js?v=10';
 
 const here = new URL('.', import.meta.url), home = new URL('index.html#pool', here).href;
 let model; const load = () => (model ??= fetch(new URL('data/model.json', here)).then(r => { if (!r.ok) throw new Error('model ' + r.status); return r.json(); }));
@@ -13,17 +15,17 @@ b{font-weight:650}p{margin:0 0 12px}.n{font-size:22px;font-weight:700;display:bl
 a:focus-visible{outline:3px solid #b45309;outline-offset:2px}small{display:block;margin-top:10px;color:#475569}`;
 
 export class PawPoolCard extends HTMLElement {
-  static observedAttributes = [...FIELDS, 'waited'];
+  static observedAttributes = [...FIELDS, 'waited', 'lang'];
   connectedCallback() { this.shadowRoot || this.attachShadow({ mode: 'open' }); this.draw(); }
   attributeChangedCallback() { if (this.shadowRoot) this.draw(); }
   async draw() {
     const pet = Object.fromEntries(FIELDS.filter(f => this.hasAttribute(f)).map(f => [f, this.getAttribute(f)]));
-    const waited = Math.max(0, Math.min(100, +this.getAttribute('waited') || 0)), name = esc(pet.name || 'This pet');
+    const _ = translator(this.getAttribute('lang') || 'en'), waited = Math.max(0, Math.min(100, +this.getAttribute('waited') || 0)), name = esc(pet.name || _`This pet`);
     let M; try { M = await load(); } catch { this.shadowRoot.innerHTML = ''; return; }   // a listing must never break because of us
     const rate = dailyCost(pet), care = daysLeft(M, forecast(M, toRow(pet)), waited) * rate, vet = oneOffCare(pet).reduce((t, i) => t + i.rm, 0);
-    this.shadowRoot.innerHTML = `<style>${CSS}</style><div class="c"><p>${waited ? `${name} has waited <b>${Math.round(waited)} ${Math.round(waited) === 1 ? 'day' : 'days'}</b>.` : `${name} is new here.`} While pets like ${name} wait, food and care cost about</p>
-      <span class="n">RM${rate.toFixed(2)} a day</span><p>${care >= 1 ? `We expect about RM${Math.round(care)} more in care` : 'This pet has passed 100 days and is due for a review'}${vet ? `, and RM${vet} at the vet` : ''}. One shared pool covers this for every waiting pet.</p>
-      <a href="${esc(this.getAttribute('href') || home)}">Help fund the wait</a><small>Your gift goes to the shared pool, not to one pet.</small></div>`;
+    this.shadowRoot.innerHTML = `<style>${CSS}</style><div class="c"><p>${!waited ? _`${name} is new here.` : Math.round(waited) === 1 ? _`${name} has waited <b>1 day</b>.` : _`${name} has waited <b>${Math.round(waited)} days</b>.`} ${_`While pets like ${name} wait, food and care cost about`}</p>
+      <span class="n">${_`RM${rate.toFixed(2)} a day`}</span><p>${care >= 1 ? (vet ? _`We expect about RM${Math.round(care)} more in care, and RM${vet} at the vet.` : _`We expect about RM${Math.round(care)} more in care.`) : (vet ? _`This pet has passed 100 days and is due for a review. It still needs RM${vet} of care at the vet.` : _`This pet has passed 100 days and is due for a review.`)} ${_`One shared pool covers this for every waiting pet.`}</p>
+      <a href="${esc(this.getAttribute('href') || home)}">${_`Help fund the wait`}</a><small>${_`Your gift goes to the shared pool, not to one pet.`}</small></div>`;
   }
 }
 if (!customElements.get('pawpool-card')) customElements.define('pawpool-card', PawPoolCard);

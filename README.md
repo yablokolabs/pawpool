@@ -19,6 +19,10 @@ An entry for the PetFinder.my "AI Fur Good" hackathon on Kaggle.
 3. **Pay weekly.** Rescuers are paid for days the pet really waited, never for the forecast. Making a pet look needier wins nothing.
 4. **Pass it on.** When a pet goes home, its new family is asked once to cover part of the next wait.
 
+## Languages
+
+Every page has an English / Bahasa Melayu switch at the top. Add `?lang=ms` to the address to open the site in Malay, or `lang="ms"` to the listing card. The Malay text is a first version and has not yet been read by a native speaker. Corrections are welcome in `ms.js`.
+
 ## Run it
 
 There is no build step and no server code. Serve the folder with any static file server:
@@ -36,6 +40,7 @@ Then open http://localhost:8000.
 | `engine.js` | Every calculation: forecast, care bill, pool target, ledger, photo check |
 | `app.js`, `index.html`, `style.css` | The site |
 | `widget.js`, `embed.html` | A card any listing page can add with two lines of code |
+| `i18n.js`, `ms.js` | The language switch and the Malay text |
 | `pets.js` | The made-up pets, with original drawings |
 | `data/model.json` | The trained model, about 13 KB |
 | `data/metrics.json` | Test results shown on the "How it works" page |
