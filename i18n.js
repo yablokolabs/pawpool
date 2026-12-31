@@ -1,5 +1,5 @@
 // Two languages, no library. English text is the key, so a missing translation shows English and never breaks a page.
-import { MS } from './ms.js?v=10';
+import { MS } from './ms.js?v=11';
 
 /** Use as a tag: _`Waited ${n} days`, or as a function: _('Dog'). Values are put in once and never searched again. */
 export const translator = lang => (s, ...v) => {

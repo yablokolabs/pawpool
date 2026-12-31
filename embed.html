@@ -7,7 +7,7 @@
 <meta name="description" content="Two lines of code put the shared care fund on a pet listing.">
 <meta name="theme-color" content="#0f172a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='20' r='8' fill='%23f472b6'/><circle cx='6' cy='13' r='3.6' fill='%23f472b6'/><circle cx='13' cy='7' r='3.6' fill='%23f472b6'/><circle cx='20' cy='7' r='3.6' fill='%23f472b6'/><circle cx='26' cy='13' r='3.6' fill='%23f472b6'/></svg>">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <style>.mock{color-scheme:light;--ink:#0f172a;--mute:#475569;--line:#cbd5e1;--field:#94a3b8;--bg:#fff;--soft:#e2e8f0;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}.mock h2{margin:18px 0 6px;font-size:26px}.mock form{border-top:1px solid var(--line);padding-top:16px}pre{background:#020617;color:#e2e8f0;box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-size:14px}.pic{max-width:270px;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--soft)}.mock>*{min-width:0}@media(max-width:760px){.mock{grid-template-columns:1fr;padding:16px}.pic{max-width:200px}}</style>
 </head>
 <body>
@@ -25,10 +25,10 @@
   <p data-t>If the add-on cannot load, it shows nothing and the listing works as before. The site needs no new server and no database change.</p>
 </main>
 <footer class="wrap"><p data-t>PawPool is an independent hackathon entry and not a PetFinder.my service.</p></footer>
-<script type="module" src="widget.js?v=10"></script>
+<script type="module" src="widget.js?v=11"></script>
 <script type="module">
-import { avatar } from './pets.js?v=10';
-import { translator, getLang, setLang, fillPage } from './i18n.js?v=10';
+import { avatar } from './pets.js?v=11';
+import { translator, getLang, setLang, fillPage } from './i18n.js?v=11';
 let _ = translator(getLang());
 const card = document.querySelector('pawpool-card'), show = () => { document.querySelector('#code').textContent = '<script type="module" src="widget.js"><\/script>\n<pawpool-card ' + [...card.attributes].map(a => `${a.name}="${a.value}"`).join(' ') + '></pawpool-card>'; };
 const $ = q => document.querySelector(q), g = k => card.getAttribute(k);

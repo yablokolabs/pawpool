@@ -1,7 +1,7 @@
 // The _ tag shows a text in the chosen language. The English words are the key; the Malay is in ms.js.
-import * as E from './engine.js?v=10';
-import { seedPets, RESCUERS, NEWCOMERS, newcomer, pickCoat, avatar } from './pets.js?v=10';
-import { translator, getLang, setLang, fillPage } from './i18n.js?v=10';
+import * as E from './engine.js?v=11';
+import { seedPets, RESCUERS, NEWCOMERS, newcomer, pickCoat, avatar } from './pets.js?v=11';
+import { translator, getLang, setLang, fillPage } from './i18n.js?v=11';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
