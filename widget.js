@@ -1,0 +1,29 @@
+// PawPool listing add-on. One script tag and one element put the shared care fund on any pet listing:
+//   <script type="module" src="widget.js"></script>
+//   <pawpool-card name="Milo" species="dog" age="36" size="2" vacc="1" deworm="1" neuter="1" photos="4" waited="41"></pawpool-card>
+// It sends nothing anywhere: the forecast is worked out in the visitor's browser.
+import { forecast, toRow, daysLeft, dailyCost, oneOffCare } from './engine.js';
+
+const here = new URL('.', import.meta.url), home = new URL('index.html#pool', here).href;
+let model; const load = () => (model ??= fetch(new URL('data/model.json', here)).then(r => { if (!r.ok) throw new Error('model ' + r.status); return r.json(); }));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const FIELDS = ['name', 'species', 'age', 'gender', 'size', 'fur', 'vacc', 'deworm', 'neuter', 'health', 'qty', 'fee', 'photos', 'description', 'breed', 'kl'];
+const CSS = `:host{display:block;font:15px/1.5 system-ui,sans-serif;color:#1d2b28}.c{border:1px solid #cfdcd8;border-radius:14px;padding:16px 18px;background:#fff;max-width:420px}
+b{font-weight:650}p{margin:0 0 12px}.n{font-size:22px;font-weight:700;display:block;color:#0b6e5f}a{display:block;text-align:center;background:#0b6e5f;color:#fff;text-decoration:none;font-weight:650;border-radius:10px;padding:11px}
+a:focus-visible{outline:3px solid #f2a33a;outline-offset:2px}small{display:block;margin-top:10px;color:#52635f}`;
+
+export class PawPoolCard extends HTMLElement {
+  static observedAttributes = [...FIELDS, 'waited'];
+  connectedCallback() { this.shadowRoot || this.attachShadow({ mode: 'open' }); this.draw(); }
+  attributeChangedCallback() { if (this.shadowRoot) this.draw(); }
+  async draw() {
+    const pet = Object.fromEntries(FIELDS.filter(f => this.hasAttribute(f)).map(f => [f, this.getAttribute(f)]));
+    const waited = Math.max(0, Math.min(100, +this.getAttribute('waited') || 0)), name = esc(pet.name || 'This pet');
+    let M; try { M = await load(); } catch { this.shadowRoot.innerHTML = ''; return; }   // a listing must never break because of us
+    const rate = dailyCost(pet), care = daysLeft(M, forecast(M, toRow(pet)), waited) * rate, vet = oneOffCare(pet).reduce((t, i) => t + i.rm, 0);
+    this.shadowRoot.innerHTML = `<style>${CSS}</style><div class="c"><p>${waited ? `${name} has waited <b>${Math.round(waited)} ${Math.round(waited) === 1 ? 'day' : 'days'}</b>.` : `${name} is new here.`} While pets like ${name} wait, food and care cost about</p>
+      <span class="n">RM${rate.toFixed(2)} a day</span><p>${care >= 1 ? `We expect about RM${Math.round(care)} more in care` : 'This pet has passed 100 days and is due for a review'}${vet ? `, and RM${vet} at the vet` : ''}. One shared pool covers this for every waiting pet.</p>
+      <a href="${esc(this.getAttribute('href') || home)}">Help fund the wait</a><small>Your gift goes to the shared pool, not to one pet.</small></div>`;
+  }
+}
+if (!customElements.get('pawpool-card')) customElements.define('pawpool-card', PawPoolCard);

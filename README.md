@@ -1,0 +1,65 @@
+# PawPool: fund the wait, together
+
+Rescued pets eat and need a vet while they wait for a home. PawPool forecasts what that wait will cost and lets one shared fund pay for it week by week.
+
+Live demo: https://yablokolabs.github.io/pawpool/
+
+An entry for the PetFinder.my "AI Fur Good" hackathon on Kaggle.
+
+**This is a demo.** The pets and rescuers are made up and no real money moves.
+
+## How it works
+
+1. **Forecast.** A small model reads a listing and gives the chance that the pet goes home in each of five windows, up to 100 days. Published Malaysian prices turn those days into ringgit.
+2. **Pool.** One pet's wait is hard to predict. Many pets added together are not. All forecasts go into one target, with a safety buffer that shrinks as the pool grows.
+3. **Pay weekly.** Rescuers are paid for days the pet really waited, never for the forecast. Making a pet look needier wins nothing.
+4. **Pass it on.** When a pet goes home, its new family is asked once to cover part of the next wait.
+
+## Run it
+
+There is no build step and no server code. Serve the folder with any static file server:
+
+```
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `engine.js` | Every calculation: forecast, care bill, pool target, ledger, photo check |
+| `app.js`, `index.html`, `style.css` | The site |
+| `widget.js`, `embed.html` | A card any listing page can add with one line of code |
+| `pets.js` | The made-up pets, with original drawings |
+| `data/model.json` | The trained model, about 13 KB |
+| `data/metrics.json` | Test results shown on the "How it works" page |
+| `notebook/` | The training notebook, which also runs on Kaggle |
+| `test/` | Checks, including that the site and the notebook give the same forecasts |
+
+## Test it
+
+```
+node --test
+```
+
+## Train it again
+
+Run the notebook on Kaggle with the hackathon data attached. It writes `model.json`, `metrics.json` and `reference.json`. Copy the first two to `data/` and the third to `test/`.
+
+The competition data is not in this repository, because its rules do not allow passing it on.
+
+## What is simulated
+
+Payments, sponsors, other givers, weekly photo check-ins and the passing of time. The forecast, the pool target, the ledger and the photo fingerprint are real code running in your browser.
+
+## Limits
+
+- The listings behind the model are several years old, so waits may differ today.
+- The data stops at 100 days. A pet that waits longer goes to a person for review.
+- For one pet the forecast is often off by weeks. That is why the money is pooled.
+
+## Licence and credits
+
+Code: MIT, see `LICENSE.txt`. Text: CC BY 4.0. The model was trained on listing data provided by PetFinder.my for the hackathon. PawPool is independent and not a PetFinder.my service.

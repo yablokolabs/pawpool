@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PawPool: fund the wait, together</title>
+<meta name="description" content="A shared fund that pays for food and vet care while rescued pets wait for a home. Forecasts run in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='20' r='8' fill='%230b6e5f'/><circle cx='6' cy='13' r='3.6' fill='%230b6e5f'/><circle cx='13' cy='7' r='3.6' fill='%230b6e5f'/><circle cx='20' cy='7' r='3.6' fill='%230b6e5f'/><circle cx='26' cy='13' r='3.6' fill='%230b6e5f'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#pool"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="20" r="8"/><circle cx="6" cy="13" r="3.6"/><circle cx="13" cy="7" r="3.6"/><circle cx="20" cy="7" r="3.6"/><circle cx="26" cy="13" r="3.6"/></svg>PawPool</a>
+    <nav id="nav" aria-label="Main"></nav>
+  </div>
+  <p class="demo wrap">Demo: made-up pets and rescuers, and no real money moves.</p>
+</header>
+<main id="main" class="wrap" tabindex="-1"><p>Loading the forecast model…</p></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<footer class="wrap">
+  <p>Forecast model trained on past listing data provided by <strong>PetFinder.my</strong>. PawPool is an independent hackathon entry and not a PetFinder.my service. <a href="embed.html">See the listing add-on</a>.</p>
+  <button class="link" id="reset">Start the demo again</button>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

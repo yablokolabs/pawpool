@@ -1,0 +1,247 @@
+{
+ "scores": {
+  "Everyone alike": {
+   "RPS": 0.16463,
+   "log loss": 1.47074,
+   "AUC, waits over 30 days": 0.5,
+   "calibration error": 0.01884,
+   "mean abs error, days": 35.35365
+  },
+  "Lookup table": {
+   "RPS": 0.15783,
+   "log loss": 1.43599,
+   "AUC, waits over 30 days": 0.61423,
+   "calibration error": 0.01533,
+   "mean abs error, days": 33.33395
+  },
+  "Logistic regression": {
+   "RPS": 0.15035,
+   "log loss": 1.39195,
+   "AUC, waits over 30 days": 0.67264,
+   "calibration error": 0.01493,
+   "mean abs error, days": 31.79769
+  },
+  "Large boosting": {
+   "RPS": 0.1473,
+   "log loss": 1.38144,
+   "AUC, waits over 30 days": 0.69047,
+   "calibration error": 0.01179,
+   "mean abs error, days": 31.02735
+  },
+  "PawPool": {
+   "RPS": 0.14706,
+   "log loss": 1.37294,
+   "AUC, waits over 30 days": 0.69155,
+   "calibration error": 0.01628,
+   "mean abs error, days": 31.42526
+  }
+ },
+ "boot": {
+  "Everyone alike": [
+   0.017564580022056544,
+   0.015435724606931335,
+   0.01971844175999335
+  ],
+  "Lookup table": [
+   0.010765884392157461,
+   0.009318703952381362,
+   0.01208053442850723
+  ],
+  "Logistic regression": [
+   0.003286940204101332,
+   0.0024719820360327984,
+   0.004177296906330713
+  ],
+  "Large boosting": [
+   0.00023950463997186028,
+   -0.00034455243054150195,
+   0.000851580174385662
+  ]
+ },
+ "pool": [
+  {
+   "pets": 1,
+   "buffer for 9 in 10": 1.2004,
+   "median miss": null,
+   "bias": 0.0625
+  },
+  {
+   "pets": 5,
+   "buffer for 9 in 10": 0.6385,
+   "median miss": 0.2801,
+   "bias": 0.114
+  },
+  {
+   "pets": 10,
+   "buffer for 9 in 10": 0.4801,
+   "median miss": 0.2227,
+   "bias": 0.0795
+  },
+  {
+   "pets": 25,
+   "buffer for 9 in 10": 0.3707,
+   "median miss": 0.171,
+   "bias": 0.0636
+  },
+  {
+   "pets": 50,
+   "buffer for 9 in 10": 0.2808,
+   "median miss": 0.1274,
+   "bias": 0.0469
+  },
+  {
+   "pets": 100,
+   "buffer for 9 in 10": 0.2139,
+   "median miss": 0.0921,
+   "bias": 0.0314
+  },
+  {
+   "pets": 200,
+   "buffer for 9 in 10": 0.1545,
+   "median miss": 0.0707,
+   "bias": 0.0298
+  },
+  {
+   "pets": 400,
+   "buffer for 9 in 10": 0.1218,
+   "median miss": 0.0511,
+   "bias": 0.0247
+  }
+ ],
+ "segments": [
+  {
+   "pool of": "Kittens (under 4 months)",
+   "pets in data": 3656,
+   "flat average misses by": 0.2269,
+   "PawPool misses by": 0.0054,
+   "PawPool within 20%": 0.7712,
+   "flat within 20%": 0.45
+  },
+  {
+   "pool of": "Puppies (under 4 months)",
+   "pets in data": 4296,
+   "flat average misses by": -0.0006,
+   "PawPool misses by": -0.0148,
+   "PawPool within 20%": 0.8138,
+   "flat within 20%": 0.805
+  },
+  {
+   "pool of": "Adult cats (1 year+)",
+   "pets in data": 1344,
+   "flat average misses by": -0.1716,
+   "PawPool misses by": 0.0337,
+   "PawPool within 20%": 0.79,
+   "flat within 20%": 0.5675
+  },
+  {
+   "pool of": "Adult dogs (1 year+)",
+   "pets in data": 2405,
+   "flat average misses by": -0.2317,
+   "PawPool misses by": -0.0558,
+   "PawPool within 20%": 0.9388,
+   "flat within 20%": 0.3875
+  },
+  {
+   "pool of": "Named breeds",
+   "pets in data": 2007,
+   "flat average misses by": 0.1223,
+   "PawPool misses by": -0.0038,
+   "PawPool within 20%": 0.8025,
+   "flat within 20%": 0.6275
+  },
+  {
+   "pool of": "Injured or ill",
+   "pets in data": 515,
+   "flat average misses by": -0.1093,
+   "PawPool misses by": -0.0573,
+   "PawPool within 20%": 0.9062,
+   "flat within 20%": 0.7725
+  },
+  {
+   "pool of": "No photo",
+   "pets in data": 341,
+   "flat average misses by": -0.358,
+   "PawPool misses by": -0.0637,
+   "PawPool within 20%": 0.9338,
+   "flat within 20%": 0.05
+  }
+ ],
+ "dup": [
+  {
+   "max bits different": 2,
+   "half size": 0.999,
+   "heavy compression": 0.9893,
+   "brighter": 0.741,
+   "2% trim": 0.2397,
+   "5% trim": 0.0077,
+   "mirrored": 0.0,
+   "different pets matched, per million pairs": 0.6669
+  },
+  {
+   "max bits different": 4,
+   "half size": 0.9997,
+   "heavy compression": 0.9987,
+   "brighter": 0.903,
+   "2% trim": 0.613,
+   "5% trim": 0.0467,
+   "mirrored": 0.0003,
+   "different pets matched, per million pairs": 0.6669
+  },
+  {
+   "max bits different": 6,
+   "half size": 1.0,
+   "heavy compression": 0.9993,
+   "brighter": 0.9643,
+   "2% trim": 0.8643,
+   "5% trim": 0.1663,
+   "mirrored": 0.001,
+   "different pets matched, per million pairs": 1.1115
+  },
+  {
+   "max bits different": 8,
+   "half size": 1.0,
+   "heavy compression": 0.9997,
+   "brighter": 0.9813,
+   "2% trim": 0.9633,
+   "5% trim": 0.379,
+   "mirrored": 0.003,
+   "different pets matched, per million pairs": 3.5567
+  },
+  {
+   "max bits different": 10,
+   "half size": 1.0,
+   "heavy compression": 1.0,
+   "brighter": 0.99,
+   "2% trim": 0.991,
+   "5% trim": 0.6173,
+   "mirrored": 0.0063,
+   "different pets matched, per million pairs": 12.2263
+  },
+  {
+   "max bits different": 12,
+   "half size": 1.0,
+   "heavy compression": 1.0,
+   "brighter": 0.9963,
+   "2% trim": 0.9973,
+   "5% trim": 0.8077,
+   "mirrored": 0.0133,
+   "different pets matched, per million pairs": 53.7957
+  }
+ ],
+ "photo_test": {
+  "photos read": 14652,
+  "RPS with photo": 0.1463887647979838,
+  "gain": 0.0006737278624404265,
+  "lo": -6.3021950034612e-05,
+  "hi": 0.0014052946830367438,
+  "AUC": 0.6942050565564672
+ },
+ "n": 14993,
+ "rescuers": 5595,
+ "bill_median_single": 163.15687251781557,
+ "care_median_single": 116.16754675225363,
+ "fixed_median_single": 55.0,
+ "actual_mean_days": 46.97545521243247,
+ "size_kb": 13.2,
+ "dupBits": 8
+}

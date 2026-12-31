@@ -1,0 +1,23 @@
+// Clicks through every page in a pretend browser. Needs jsdom: npm install jsdom, then node checks/ui.mjs
+import { JSDOM } from 'jsdom'; import fs from 'node:fs'; import path from 'node:path';
+const root = new URL('../', import.meta.url).pathname; const dom = new JSDOM(fs.readFileSync(root + 'index.html', 'utf8'), { url: 'https://example.test/', pretendToBeVisual: true }); const w = dom.window;
+for (const k of ['document', 'localStorage', 'location', 'addEventListener', 'HTMLElement', 'customElements']) globalThis[k] = typeof w[k] === 'function' && k === 'addEventListener' ? w[k].bind(w) : w[k];
+globalThis.scrollTo = () => {}; globalThis.fetch = async p => ({ json: async () => JSON.parse(fs.readFileSync(root + p, 'utf8')) });
+w.HTMLDialogElement.prototype.showModal = function () { this.open = true; }; w.HTMLDialogElement.prototype.close = function () { this.open = false; };
+await import(root + 'app.js'); const $ = s => document.querySelector(s), wait = () => new Promise(r => setTimeout(r, 20)); let bad = 0;
+const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } else console.log('ok  ', m); }; const txt = () => $('#main').textContent.replace(/\s+/g, ' ');
+const submit = s => $(s).dispatchEvent(new w.Event('submit', { cancelable: true, bubbles: true }));
+const go = async h => { location.hash = h; await wait(); };
+ok(/Fund the wait/.test(txt()), 'pool page'); console.log(txt().slice(0, 420));
+submit('#give'); ok($('#dlg').open, 'checkout opens'); $('#ok').click(); ok(/Your gifts: RM25/.test(txt()), 'gift recorded');
+for (let i = 0; i < 4; i++) $('#wk')?.click(); ok(/So far you have paid for|Not spent yet/.test(txt()), 'gift tracked'); console.log(txt().match(/Your gifts:.{0,160}/)[0], '|', $('#toast').textContent);
+$('#give').elements.a.value = 'x'; $('#give').elements.o.value = 'abc'; submit('#give'); ok(/amount from RM1/.test($('#toast').textContent), 'bad amount refused');
+await go('#add'); const t1 = $('#fc').textContent; $('#add').elements.age.value = 96; $('#add').dispatchEvent(new w.Event('input')); ok($('#fc').textContent !== t1, 'forecast updates'); console.log($('#fc').textContent.replace(/\s+/g, ' '));
+$('#add').elements.name.value = '<img src=x onerror=1>'; submit('#add'); await wait(); ok(!$('#main img[src="x"]') && /onerror/.test(txt()), 'name is escaped');
+await go('#pool'); $('[data-home]').click(); await wait(); ok(/is home\./.test(txt()), 'went home page'); console.log(txt().slice(0, 300));
+submit('#give'); $('#ok').click(); await go('#sponsor'); submit('#sp'); ok(/match is live/.test($('#toast').textContent), 'sponsor'); 
+await go('#ledger'); ok(/paid a wait forward/.test(txt()), 'ledger shows forward gift'); console.log(txt().slice(0, 200));
+await go('#how'); ok(/How well the forecast does/.test(txt()), 'how page'); console.log($('#eo').textContent.replace(/\s+/g, ' ')); ok(!/NaN|undefined|Infinity/.test(txt()), 'no broken values');
+for (let i = 0; i < 30; i++) { await go('#pool'); $('#wk').click(); } ok(!/NaN|undefined/.test(txt()), '30 weeks on'); console.log(txt().match(/In the pool now.{0,120}/)[0]);
+await go('#ledger'); for (const b of ['data-ok', 'data-no']) $(`[${b}]`)?.click(); ok(!/NaN|undefined/.test(txt()), 'review buttons');
+$('#reset').click(); await wait(); ok(!/Your gifts/.test($('#main').textContent), 'reset'); console.log(bad ? bad + ' FAILED' : 'ALL OK'); process.exit(bad ? 1 : 0);
