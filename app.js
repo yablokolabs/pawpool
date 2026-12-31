@@ -1,4 +1,4 @@
-import * as E from './engine.js?v=5';
+import * as E from './engine.js?v=6';
 import { seedPets, RESCUERS, NEWCOMERS, newcomer, pickCoat, avatar } from './pets.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -55,11 +55,11 @@ function week() {
     if (!p.checkin) continue;
     for (const i of E.oneOffCare(p, S.costs)) if (!p.paid.includes(i.key)) {
       if (E.balance(S.L) < E.sen(i.rm)) { short += E.sen(i.rm); continue; }
-      E.payOut(S.L, { petId: p.id, petName: p.name, rm: i.rm, what: i.label + ' (clinic invoice)', day: S.day }); p.paid.push(i.key);
+      E.payOut(S.L, { petId: p.id, petName: p.name, rm: i.rm, what: i.label + ' (clinic invoice)', day: S.day + 7 }); p.paid.push(i.key);
     }
     const f = E.forecast(M, E.toRow(p)), s0 = E.survival(f, p.waited), s1 = E.survival(f, p.waited + 7);
     const goes = p.waited < 90 && r() < (s0 > 0 ? 1 - s1 / s0 : 0), d = goes ? 1 + Math.floor(r() * 6) : Math.min(7, Math.max(0, 100 - p.waited));
-    if (d) short += E.payOut(S.L, { petId: p.id, petName: p.name, rm: E.dailyCost(p, S.costs) * d, what: 'Daily care', day: S.day }).short;
+    if (d) short += E.payOut(S.L, { petId: p.id, petName: p.name, rm: E.dailyCost(p, S.costs) * d, what: 'Daily care', day: S.day + 7 }).short;
     p.waited += d;
     if (goes) { p.status = 'home'; p.homeDay = S.day; S.home.unshift(p.id); went.push(p.name); }
     else if (p.waited >= 100) { p.status = 'review'; S.review.unshift({ id: p.id, why: 'Waited 100 days. The pool pauses until a person reviews the plan for this pet.' }); }
@@ -238,7 +238,7 @@ function ledgerPage() {
   return `<h1>Every ringgit in and out.</h1><p class="lead">Anyone can read this page. In the live service each line would carry the bank or clinic reference.</p>
   <div class="two" style="grid-template-columns:repeat(3,1fr);gap:16px">${[['Received', E.raised(L)], ['Spent on care', E.paidOut(L)], ['In the pool', E.balance(L)]].map(([a, b]) => `<div class="panel"><div class="mute">${a}</div><div class="big">${rs(b)}</div></div>`).join('')}</div>
   <h2>Waiting for a person to check (${rv.length})</h2>${rv.length ? `<div class="grid">${rv.map(r => `<div class="card pet">${face(r.p)}<div><h3>${esc(r.p.name)}</h3><p>${esc(r.p.rescuer)}</p></div><div class="facts">${esc(r.why)}<div class="row" style="margin-top:8px"><button class="link small" data-ok="${r.id}">Approve</button><button class="link small" data-no="${r.id}">Remove</button></div></div></div>`).join('')}</div>` : '<p class="mute">Nothing to check. Upload the same photo for two pets to see this work.</p>'}
-  <h2>Entries</h2><div class="scroll"><table><thead><tr><th>Day</th><th>What</th><th class="n">Amount</th></tr></thead><tbody>${rows.slice(0, 80).map(r => `<tr><td>${r.d}</td><td>${r.t}</td><td class="n">${r.v < 0 ? '−' + rs(-r.v) : '+' + rs(r.v)}</td></tr>`).join('')}</tbody></table></div>${rows.length > 80 ? `<p class="mute">Showing the newest 80 of ${rows.length}.</p>` : ''}
+  <h2>Entries</h2><div class="scroll"><table><thead><tr><th>When</th><th>What</th><th class="n">Amount</th></tr></thead><tbody>${rows.slice(0, 80).map(r => `<tr><td>${S.day - r.d < 1 ? 'Today' : days(S.day - r.d) + ' ago'}</td><td>${r.t}</td><td class="n">${r.v < 0 ? '−' + rs(-r.v) : '+' + rs(r.v)}</td></tr>`).join('')}</tbody></table></div>${rows.length > 80 ? `<p class="mute">Showing the newest 80 of ${rows.length}.</p>` : ''}
   <h2>What stops cheating</h2><table>
     <tr><td>Making a pet look needier</td><td>Payment follows days really waited, never the forecast.</td></tr><tr><td>A pet that does not exist</td><td>A dated photo each week, or the payment pauses.</td></tr>
     <tr><td>The same pet listed twice</td><td>Photo fingerprints, including mirrored copies. A match goes to a person.</td></tr><tr><td>Vet bills that never happened</td><td>The clinic is paid on its invoice, not the rescuer.</td></tr>
