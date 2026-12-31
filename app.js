@@ -1,7 +1,7 @@
 // The _ tag shows a text in the chosen language. The English words are the key; the Malay is in ms.js.
-import * as E from './engine.js?v=12';
-import { seedPets, RESCUERS, NEWCOMERS, newcomer, pickCoat, avatar } from './pets.js?v=12';
-import { translator, getLang, setLang, fillPage } from './i18n.js?v=12';
+import * as E from './engine.js?v=13';
+import { seedPets, RESCUERS, NEWCOMERS, newcomer, pickCoat, avatar } from './pets.js?v=13';
+import { translator, getLang, setLang, fillPage } from './i18n.js?v=13';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -20,7 +20,7 @@ function fresh() {
   E.addGift(L, { id: 'r0', name: 'Safety reserve (demo grant)', rm: 2400, kind: 'reserve', day: -21 });
   return { v: 1, day: 0, pets: seedPets(), L, seq: 1, home: [], review: [], mine: [], sponsor: { name: 'Kedai Kucing (demo)', left: 30000, ratio: 1, on: true }, costs: { ...E.DEFAULT_COSTS }, recent: [] };
 }
-function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) { s.review.forEach(r => { const m = typeof r.why === 'string' && r.why.match(/^Photo looks like the one used for (.*)\.$/); if (m) r.why = ['photo', m[1]]; else if (/^Waited 100/.test(r.why)) r.why = ['days']; }); return s; }  // demos saved before the Malay version } catch {} return fresh(); }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) { s.review.forEach(r => { const m = typeof r.why === 'string' && r.why.match(/^Photo looks like the one used for (.*)\.$/); if (m) r.why = ['photo', m[1]]; else if (/^Waited 100/.test(r.why)) r.why = ['days']; }); return s; } } catch {} return fresh(); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast(_`This browser is not saving the demo, so it will start again when you reload.`); } }
 const waiting = () => S.pets.filter(p => p.status === 'waiting');
 const petById = id => S.pets.find(p => p.id === id);
