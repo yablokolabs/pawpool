@@ -68,7 +68,7 @@ function week() {
   for (let i = 0; i < 2 + Math.floor(r() * 3) && names[i]; i++) { const p = newcomer(names[i], S.day * 10 + i); S.pets.push(p); came.push(p.name); }
   const gave = 200 + 10 * Math.floor(r() * 26); E.addGift(S.L, { id: 'w' + S.day, name: 'Other givers (demo)', rm: gave, day: S.day + 7 });
   S.day += 7; save(); draw();
-  toast(`One week passed. ${rm(gave)} came in from other givers. ${came.length ? came.join(", ") + ' joined. ' : ''}${went.length ? went.join(', ') + (went.length > 1 ? ' went' : ' went') + ' home.' : 'No pet went home.'}${short ? ' The pool ran short by ' + rs(short) + '.' : ''}`);
+  toast(`One week passed. ${rm(gave)} came in from other givers. ${came.length ? came.join(", ") + ' joined. ' : ''}${went.length ? went.join(', ') + ' went home.' : 'No pet went home.'}${short ? ' The pool ran short by ' + rs(short) + '.' : ''}`);
 }
 
 // ---- pages ----------------------------------------------------------------
@@ -97,7 +97,7 @@ function wireGive(kind, after) {
 function poolPage() {
   const W = waiting(), T = E.poolTarget(M, W, S.costs), bal = E.balance(S.L) / 100, share = T.total ? Math.min(bal / T.total, 1) : 1;
   const list = W.slice().sort((a, b) => b.waited - a.waited);
-  return `<div class="hero"><div><h1>Fund the wait, together.</h1>
+  return `<div class="hero"><div><h1>Fund the wait, <span class="grad">together.</span></h1>
     <p class="lead">Rescued pets eat and need a vet while they wait for a home. PawPool forecasts what that wait will cost, and one shared fund pays for it week by week.</p>
     <p class="mute" style="margin:22px 0 0">In the pool now, for ${T.pets} waiting pets</p>
     <div class="big">${rm(bal)} <span class="mute" style="font-size:18px;font-weight:500">of ${rm(T.total)} needed</span></div>
@@ -207,7 +207,7 @@ function homePage() {
   if (!p) return `<h1>Pay the wait forward</h1><p class="lead">When a pet goes home, its new family sees what strangers paid for while it waited, and can do the same for the next pet.</p><p>No pet has gone home in this demo yet.</p><p><a class="btn" href="#pool">Go to the pool</a></p>`;
   const paid = S.L.payouts.filter(x => x.petId === p.id).reduce((a, x) => a + x.amt, 0), next = waiting().sort((a, b) => b.waited - a.waited)[0];
   return `<div class="hero"><div><div class="row" style="margin-bottom:14px"><div class="av" style="width:104px;height:104px;border-radius:50%;overflow:hidden">${p.photo ? `<img src="${p.photo}" alt="">` : avatar(p)}</div><h1 style="margin:0;flex:1;min-width:220px">${esc(p.name)} is home.</h1></div>
-    <p class="lead">${esc(p.name)} waited ${days(p.waited)}. ${paid ? `People ${p.gender == 2 ? '' : ''}who never met you paid ${rs(paid)} for food and care in that time.` : 'The pool stood ready to pay for care in that time.'}</p>
+    <p class="lead">${esc(p.name)} waited ${days(p.waited)}. ${paid ? `People who never met you paid ${rs(paid)} for food and care in that time.` : 'The pool stood ready to pay for care in that time.'}</p>
     ${next ? `<p>${esc(next.name)} has been waiting ${days(next.waited)}. Would you cover part of the next wait?</p>` : ''}
     <p class="mute small">The new family sees this page by link once the rescuer marks the pet as adopted. It is shown once and never sent again as a reminder.</p></div>${giveBox('Pay the wait forward')}</div>
     ${rest.length ? `<h2>Also home</h2><div class="grid">${rest.map(x => `<div class="card pet">${face(x)}<div><h3>${esc(x.name)}</h3><p>Waited ${days(x.waited)}</p></div></div>`).join('')}</div>` : ''}`;

@@ -8,9 +8,9 @@ const here = new URL('.', import.meta.url), home = new URL('index.html#pool', he
 let model; const load = () => (model ??= fetch(new URL('data/model.json', here)).then(r => { if (!r.ok) throw new Error('model ' + r.status); return r.json(); }));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const FIELDS = ['name', 'species', 'age', 'gender', 'size', 'fur', 'vacc', 'deworm', 'neuter', 'health', 'qty', 'fee', 'photos', 'description', 'breed', 'kl'];
-const CSS = `:host{display:block;font:15px/1.5 system-ui,sans-serif;color:#1d2b28}.c{border:1px solid #cfdcd8;border-radius:14px;padding:16px 18px;background:#fff;max-width:420px}
-b{font-weight:650}p{margin:0 0 12px}.n{font-size:22px;font-weight:700;display:block;color:#0b6e5f}a{display:block;text-align:center;background:#0b6e5f;color:#fff;text-decoration:none;font-weight:650;border-radius:10px;padding:11px}
-a:focus-visible{outline:3px solid #f2a33a;outline-offset:2px}small{display:block;margin-top:10px;color:#52635f}`;
+const CSS = `:host{display:block;font:15px/1.5 system-ui,sans-serif;color:#0f172a}.c{border:1px solid #cbd5e1;border-radius:14px;padding:16px 18px;background:#fff;max-width:420px}
+b{font-weight:650}p{margin:0 0 12px}.n{font-size:22px;font-weight:700;display:block;color:#4f46e5}a{display:block;text-align:center;background:#4f46e5;color:#fff;text-decoration:none;font-weight:650;border-radius:10px;padding:11px}
+a:focus-visible{outline:3px solid #b45309;outline-offset:2px}small{display:block;margin-top:10px;color:#475569}`;
 
 export class PawPoolCard extends HTMLElement {
   static observedAttributes = [...FIELDS, 'waited'];
